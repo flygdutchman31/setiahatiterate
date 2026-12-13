@@ -335,3 +335,17 @@ document.addEventListener("click", (event) => {
     }, 560);
   });
 });
+
+// Keep the collapsed header from covering a section after navigation.
+const mobileMenu = document.querySelector(".site-menu");
+mobileMenu?.addEventListener("click", (event) => {
+  if (event.target.closest('.site-menu__panel a[href^="#"]')) {
+    mobileMenu.open = false;
+  }
+});
+mobileMenu?.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mobileMenu.open) {
+    mobileMenu.open = false;
+    mobileMenu.querySelector("summary").focus();
+  }
+});
