@@ -17,7 +17,7 @@
   --radius-lg: 28px;
   --radius-md: 18px;
   --radius-sm: 14px;
-  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --gutter: clamp(0.75rem, 4.5vw, 5rem);
   --gap: clamp(1rem, 2.4vw, 1.5rem);
   --section-gap: clamp(5rem, 10vw, 9rem);
   --header-height: 72px;
@@ -47,7 +47,6 @@ html,
 body {
   max-width: 100%;
   margin: 0;
-  overflow-x: clip;
   background: var(--c-bg);
   color: var(--c-text);
   font-family: var(--font-body);
@@ -55,10 +54,6 @@ body {
   line-height: 1.6;
   font-synthesis: none;
   -webkit-text-size-adjust: 100%;
-}
-
-body {
-  min-width: 320px;
 }
 
 ::selection {
@@ -321,7 +316,10 @@ button {
   right: 0;
   z-index: 400;
   display: grid;
-  min-width: 13rem;
+  width: min(15rem, calc(100vw - var(--gutter) - var(--gutter)));
+  max-height: calc(100vh - var(--header-height) - 1rem);
+  max-height: calc(100dvh - var(--header-height) - 1rem);
+  overflow-y: auto;
   padding: var(--space-xs);
   border: 1px solid var(--c-line-strong);
   border-radius: var(--radius-md);
@@ -392,7 +390,8 @@ button {
   font-size: clamp(2.25rem, 5.2vw, 4.25rem);
   font-weight: 800;
   letter-spacing: -0.045em;
-  line-height: 0.94;
+  line-height: 1.03;
+  overflow-wrap: anywhere;
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -645,6 +644,8 @@ button {
 
 .offer__order {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
   align-content: center;
   justify-items: stretch;
   gap: var(--space-lg);
@@ -697,6 +698,7 @@ button {
 }
 
 .sizes {
+  min-inline-size: 0;
   width: 100%;
   margin: 0;
   padding: 0;
@@ -712,8 +714,8 @@ button {
 }
 
 .sizes__list {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--space-xs);
 }
 
@@ -732,10 +734,10 @@ button {
 
 .size span {
   display: grid;
-  min-width: 60px;
-  height: 52px;
+  min-height: 52px;
   place-items: center;
-  padding-inline: 14px;
+  padding: 0.4em 0.2em;
+  overflow-wrap: anywhere;
   border: 1px solid var(--c-line-strong);
   border-radius: var(--radius-sm);
   color: var(--c-text);
@@ -767,9 +769,11 @@ button {
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
-  padding: 0 var(--space-xl);
+  padding: 0.75rem clamp(0.75rem, 3vw, 2rem);
   border: 0;
   border-radius: 999px;
+  text-align: center;
+  line-height: 1.25;
   background: var(--c-accent);
   color: #ffffff;
   font-size: 1rem;
@@ -778,6 +782,11 @@ button {
   cursor: pointer;
   box-shadow: 0 12px 32px -14px rgb(194 71 31 / 0.75);
   transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.button span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 .button:hover {
@@ -848,7 +857,10 @@ button {
 .payment__logo {
   display: block;
   width: 120px;
+  max-width: 100%;
   height: 40px;
+  object-fit: contain;
+  object-position: left;
 }
 
 .payment__bank {
@@ -1137,7 +1149,8 @@ button {
 
 .contact__admin {
   display: grid;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-inline-size: 0;
   gap: 6px;
   justify-items: end;
 }
@@ -1159,6 +1172,7 @@ button {
   letter-spacing: -0.03em;
   line-height: 1.1;
   font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
   text-decoration: none;
   transition: color var(--dur) var(--ease);
 }
@@ -1371,7 +1385,7 @@ button {
   }
 
   .hero__lead {
-    font-size: clamp(1.75rem, 7.5vw, 2.25rem);
+    font-size: clamp(1.375rem, 6.7vw, 2.4rem);
   }
 
   .hero__type-panel {
@@ -1401,8 +1415,9 @@ button {
     min-height: 240px;
   }
 
-  .offer__order {
-    padding: var(--space-lg);
+  .offer__order,
+  .offer__identity {
+    padding: clamp(0.875rem, 4.6vw, 1.5rem);
   }
 
   .sizes__list {
@@ -1410,8 +1425,7 @@ button {
   }
 
   .size span {
-    min-width: 48px;
-    height: 48px;
+    min-height: 48px;
   }
 
   .button {
@@ -1419,7 +1433,6 @@ button {
     gap: var(--space-xs);
     padding-inline: var(--space-md);
     font-size: 0.9375rem;
-    white-space: nowrap;
   }
 
   .payment__list {
@@ -1432,7 +1445,7 @@ button {
 
   .contact__inner {
     gap: var(--space-xl);
-    padding: clamp(1.5rem, 6vw, 2rem);
+    padding: clamp(1rem, 5.5vw, 2rem);
     border-radius: var(--radius-lg);
   }
 
@@ -1442,13 +1455,12 @@ button {
 
   .contact__number {
     max-width: 100%;
-    font-size: clamp(1.375rem, 6.6vw, 1.75rem);
-    white-space: nowrap;
-    overflow-wrap: normal;
+    font-size: clamp(1.125rem, 6vw, 1.75rem);
   }
 
   .site-footer__links {
     display: grid;
+    width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
   }
@@ -1459,7 +1471,9 @@ button {
     min-height: 44px;
     align-items: center;
     justify-content: flex-start;
+    padding-inline: clamp(0.5rem, 2.7vw, 0.875rem);
     text-align: left;
+    overflow-wrap: anywhere;
   }
 
   .history__event {
@@ -1522,25 +1536,63 @@ button {
 }
 
 @media (max-width: 339px) {
+  .site-header__inner {
+    gap: 0.5rem;
+  }
+
   .brand__mark {
     display: none;
+  }
+
+  .brand__logo {
+    margin-left: 0;
   }
 }
 
 @media (max-width: 375px) {
   .site-actions {
     gap: 4px;
-    margin-left: var(--space-sm);
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 304px) {
+  .brand__logo {
+    width: 96px;
+    height: 36px;
   }
 
-  .lang-toggle {
-    min-width: 40px;
+  .brand__logo img {
+    width: 96px;
+    margin-top: -35px;
   }
 
-  .size span {
-    min-width: 46px;
-    height: 48px;
-    padding-inline: var(--space-xs);
+  .sizes__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) and (max-width: 959px) {
+  .hero__copy {
+    max-width: 59%;
+  }
+
+  .contact__inner {
+    gap: var(--space-lg);
+  }
+
+  .step {
+    padding: var(--space-md);
+  }
+
+  .steps__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 800px) and (max-width: 959px) {
+  .offer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -2070,6 +2122,16 @@ button {
     background:
       radial-gradient(ellipse at 70% 70%, rgb(191 147 208 / 0.16), transparent 36%),
       radial-gradient(ellipse at 70% 70%, rgb(209 118 105 / 0.12), transparent 60%);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 959px) {
+  .lotus__float {
+    top: 56%;
+    right: var(--gutter);
+    left: auto;
+    width: min(33vw, 300px);
+    translate: 0 -50%;
   }
 }
 
