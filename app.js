@@ -177,7 +177,7 @@ function storedLang() {
   }
 }
 
-let currentLang = translations[storedLang()] ? storedLang() : "id";
+let currentLang = storedLang() === "en" ? "en" : "id";
 
 function t(key, vars = {}) {
   const text = translations[currentLang][key] ?? translations.id[key] ?? "";
@@ -310,31 +310,6 @@ document.getElementById("share-page")?.addEventListener("click", async () => {
 });
 
 applyLanguage();
-
-let scrollIdleTimer;
-window.addEventListener("scroll", () => {
-  document.documentElement.classList.add("is-scrolling");
-  window.clearTimeout(scrollIdleTimer);
-  scrollIdleTimer = window.setTimeout(() => {
-    document.documentElement.classList.remove("is-scrolling");
-  }, 120);
-}, { passive: true });
-
-
-
-document.addEventListener("click", (event) => {
-  const control = event.target.closest?.("a, button, summary, .size");
-  if (!control) return;
-
-  window.clearTimeout(control.tapResetTimer);
-  control.classList.remove("is-tapping");
-  window.requestAnimationFrame(() => {
-    control.classList.add("is-tapping");
-    control.tapResetTimer = window.setTimeout(() => {
-      control.classList.remove("is-tapping");
-    }, 560);
-  });
-});
 
 // Keep the collapsed header from covering a section after navigation.
 const mobileMenu = document.querySelector(".site-menu");

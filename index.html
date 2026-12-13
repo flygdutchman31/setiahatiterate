@@ -5,35 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LOTUSBOY — Kaos Pre-order</title>
   <meta name="description" content="Pilih ukuran kaos pre-order LOTUSBOY bertema SH Terate dan hubungi admin untuk detail pesanan.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body id="top">
-  <svg class="svg-defs" aria-hidden="true" focusable="false">
-    <filter id="logo-knockout" color-interpolation-filters="sRGB">
-      <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="lum"/>
-      <feComponentTransfer in="lum" result="alpha">
-        <feFuncA type="linear" slope="-4" intercept="3.4"/>
-      </feComponentTransfer>
-      <feComposite in="SourceGraphic" in2="alpha" operator="in"/>
-    </filter>
-    <filter id="area-cutout" color-interpolation-filters="sRGB">
-      <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="lum"/>
-      <feComponentTransfer in="lum" result="alpha">
-        <feFuncA type="linear" slope="-32" intercept="31.36"/>
-      </feComponentTransfer>
-      <feComposite in="SourceGraphic" in2="alpha" operator="in"/>
-    </filter>
-  </svg>
   <a class="skip-link" href="#main" data-i18n="skip">Lewati ke konten</a>
 
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="#top" data-i18n-aria="brand_label" aria-label="LOTUSBOY, beranda">
-        <img class="brand__mark" src="assets/logo-psht.png" width="194" height="252" alt="" decoding="async"><span class="logo-plate brand__logo"><img src="assets/logo-lotusboy.jpeg" width="804" height="607" alt="" decoding="async"></span>
+        <img class="brand__mark" src="assets/logo-psht.webp" width="128" height="166" alt="" decoding="async"><span class="logo-plate brand__logo"><img src="assets/logo-lotusboy.webp" width="480" height="362" alt="" decoding="async"></span>
       </a>
       <nav class="site-nav" data-i18n-aria="nav_main_label" aria-label="Navigasi utama">
         <a href="#katalog" data-i18n="nav_shirts">Kaos</a>
@@ -65,14 +47,24 @@
     <section class="hero" aria-labelledby="hero-head">
       <div class="lotus" aria-hidden="true">
         <div class="lotus__float">
-          <img class="lotus__image" src="assets/lotusboy-area.png" width="1229" height="1280" alt="" fetchpriority="high" decoding="async">
+          <img class="lotus__image" src="assets/lotusboy-area-900.webp" srcset="assets/lotusboy-area-480.webp 480w, assets/lotusboy-area-900.webp 900w" sizes="(max-width: 639px) 280px, (max-width: 959px) 40vw, 450px" width="900" height="937" alt="" fetchpriority="high" decoding="async">
         </div>
       </div>
       <div class="container hero__inner">
         <div class="hero__copy">
-          <h1 class="hero__head visually-hidden" id="hero-head" data-i18n="hero_title">Dibawa setiap hari.</h1>
+          <p class="eyebrow hero__brand">LOTUSBOY <span aria-hidden="true">/</span> SH TERATE</p>
+          <h1 class="hero__head" id="hero-head" data-i18n="hero_title">Dibawa setiap hari.</h1>
           <p class="hero__lead" data-i18n="hero_lead">Kaos pre-order SH Terate. Pilih ukuran, lalu pesan langsung kepada admin.</p>
-          <a class="text-link hero__action" href="#katalog" data-i18n="hero_action">Pilih ukuran</a>
+          <div class="hero__actions">
+            <a class="text-link hero__action" href="#katalog">
+              <span data-i18n="hero_action">Pilih ukuran</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <p class="hero__price">
+              <span data-i18n="price_label">Harga pre-order</span>
+              <strong data-i18n="product_price">Rp130.000</strong>
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -85,7 +77,21 @@
         </div>
         <div class="offer">
           <div class="offer__identity">
-            <p class="offer__caption">LOTUSBOY</p>
+            <svg class="offer__flower" aria-hidden="true" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="0.9">
+              <defs>
+                <g id="bloom">
+                  <path d="M120 120Q64 83 120 6Q176 83 120 120Z"/>
+                  <path d="M120 120Q77 81 120 23Q163 81 120 120Z"/>
+                  <path d="M120 120Q91 81 120 39Q149 81 120 120Z"/>
+                  <path d="M120 120Q104 84 120 55Q136 84 120 120Z"/>
+                </g>
+              </defs>
+              <use href="#bloom"/><use href="#bloom" transform="rotate(45 120 120)"/>
+              <use href="#bloom" transform="rotate(90 120 120)"/><use href="#bloom" transform="rotate(135 120 120)"/>
+              <use href="#bloom" transform="rotate(180 120 120)"/><use href="#bloom" transform="rotate(225 120 120)"/>
+              <use href="#bloom" transform="rotate(270 120 120)"/><use href="#bloom" transform="rotate(315 120 120)"/>
+            </svg>
+            <p class="offer__caption eyebrow">LOTUSBOY</p>
             <h3 class="offer__name"><span class="fill" data-i18n="product_name">Kaos SH Terate</span></h3>
             <p class="offer__price">
               <span class="offer__price-label" data-i18n="price_label">Harga pre-order</span>
@@ -95,7 +101,10 @@
                 <span class="offer__price-badge" data-i18n="price_badge">Hemat Rp20.000</span>
               </span>
             </p>
-            <p class="offer__shipping" data-i18n="shipping_note">Gratis ongkir untuk pesanan di atas Rp300.000.</p>
+            <p class="offer__shipping">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16V5h11v11H8m6-8h4l3 4v4h-2m-5 0h1"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+              <span data-i18n="shipping_note">Gratis ongkir untuk pesanan di atas Rp300.000.</span>
+            </p>
           </div>
           <form class="offer__order" id="order-form">
             <div class="order-fields">
@@ -198,7 +207,7 @@
           </div>
           <div class="memories__grid">
             <figure class="memory memory--wide">
-              <img src="assets/psht-latihan-arsip.png" width="1600" height="1159" loading="lazy" decoding="async" alt="RM Imam Koesoepangat berlatih bersama muridnya dalam foto arsip." data-i18n-alt="photo1_alt">
+              <img src="assets/psht-latihan-arsip.webp" width="1280" height="927" loading="lazy" decoding="async" alt="RM Imam Koesoepangat berlatih bersama muridnya dalam foto arsip." data-i18n-alt="photo1_alt">
               <figcaption>
                 <span data-i18n="photo1_caption">RM Imam Koesoepangat berlatih bersama muridnya.</span>
                 <a href="https://psht.or.id/sejarah-singkat/" target="_blank" rel="noopener noreferrer" data-i18n="photo1_source">Sumber: Sejarah Singkat PSHT</a>
@@ -253,20 +262,9 @@
     </section>
   </main>
 
-  <div class="ticker">
-    <p class="visually-hidden">Powered by LOTUSBOY, since 2026</p>
-    <div class="ticker__track" aria-hidden="true">
-      <div class="ticker__group">
-        <span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span>
-      </div>
-      <div class="ticker__group">
-        <span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span>
-      </div>
-    </div>
-  </div>
-
   <div class="powered">
-    <span class="logo-plate powered__logo"><img src="assets/logo-lotusboy.jpeg" width="804" height="607" alt="LOTUSBOY" loading="lazy" decoding="async"></span>
+    <span class="logo-plate powered__logo"><img src="assets/logo-lotusboy.webp" width="480" height="362" alt="LOTUSBOY" loading="lazy" decoding="async"></span>
+    <p class="eyebrow">Powered by LOTUSBOY <span aria-hidden="true">/</span> Since 2026</p>
   </div>
 
   <footer class="site-footer">
