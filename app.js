@@ -1,6 +1,6 @@
 const ADMIN_WHATSAPP = "6288989620968";
 const SHOP_NAME = "LOTUSBOY";
-const pageUrl = window.location.href.split("#")[0];
+const pageUrl = window.location.href.split(/[?#]/, 1)[0];
 const status = document.getElementById("share-status");
 const langToggle = document.getElementById("lang-toggle");
 const orderForm = document.getElementById("order-form");
