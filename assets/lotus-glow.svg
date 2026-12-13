@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 1000 660" fill="none">
+  <defs>
+    <radialGradient id="aura" cx="0" cy="0" r="1" gradientTransform="matrix(0 340 -430 0 500 430)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a56de8" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#24142f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="petal-center" x1="500" x2="500" y1="115" y2="585" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f2d7ff"/>
+      <stop offset=".22" stop-color="#c59af4"/>
+      <stop offset=".58" stop-color="#8158bd"/>
+      <stop offset="1" stop-color="#312142"/>
+    </linearGradient>
+    <linearGradient id="petal-left" x1="205" x2="467" y1="192" y2="565" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d7b5f8"/>
+      <stop offset=".42" stop-color="#8f65c4"/>
+      <stop offset="1" stop-color="#30203e"/>
+    </linearGradient>
+    <linearGradient id="petal-right" x1="795" x2="533" y1="192" y2="565" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f1cfff"/>
+      <stop offset=".4" stop-color="#a275d4"/>
+      <stop offset="1" stop-color="#352044"/>
+    </linearGradient>
+    <linearGradient id="petal-base" x1="180" x2="820" y1="430" y2="632" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#39244d"/>
+      <stop offset=".5" stop-color="#b47be5"/>
+      <stop offset="1" stop-color="#39244d"/>
+    </linearGradient>
+    <filter id="glow" x="20" y="30" width="960" height="690" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="shadow" x="70" y="70" width="860" height="630" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="18"/>
+      <feOffset dy="16"/>
+      <feComponentTransfer><feFuncA slope=".42" type="linear"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <ellipse cx="500" cy="430" fill="url(#aura)" filter="url(#glow)" rx="350" ry="200"/>
+  <g filter="url(#shadow)">
+    <path d="M500 574C373 533 225 553 128 624c142 25 282 4 372-43Z" fill="url(#petal-base)" stroke="#c59af4" stroke-opacity=".28" stroke-width="2"/>
+    <path d="M500 574c127-41 275-21 372 50-142 25-282 4-372-43Z" fill="url(#petal-base)" stroke="#d7b5f8" stroke-opacity=".28" stroke-width="2"/>
+    <path d="M500 566c-145-38-277-116-389-107 91 115 227 166 389 132Z" fill="url(#petal-left)" stroke="#d7b5f8" stroke-opacity=".42" stroke-width="2"/>
+    <path d="M500 566c145-38 277-116 389-107-91 115-227 166-389 132Z" fill="url(#petal-right)" stroke="#e2c5ff" stroke-opacity=".4" stroke-width="2"/>
+    <path d="M493 558C390 471 297 326 210 194c-5 171 93 304 290 391Z" fill="url(#petal-left)" stroke="#ead8ff" stroke-opacity=".48" stroke-width="2"/>
+    <path d="M507 558c103-87 196-232 283-364 5 171-93 304-290 391Z" fill="url(#petal-right)" stroke="#f1ddff" stroke-opacity=".48" stroke-width="2"/>
+    <path d="M500 560c-79-118-102-294 0-445 102 151 79 327 0 445Z" fill="url(#petal-center)" stroke="#f6e8ff" stroke-opacity=".62" stroke-width="2.5"/>
+    <path d="M500 563c-58-105-45-242 0-344 45 102 58 239 0 344Z" fill="url(#petal-center)" fill-opacity=".92"/>
+    <path d="M500 565c-42-94-94-180-176-245 21 130 83 215 176 272Z" fill="url(#petal-left)" stroke="#ead8ff" stroke-opacity=".38" stroke-width="2"/>
+    <path d="M500 565c42-94 94-180 176-245-21 130-83 215-176 272Z" fill="url(#petal-right)" stroke="#f1ddff" stroke-opacity=".38" stroke-width="2"/>
+    <path d="M500 576c-108-67-189-93-279-76 81 83 177 116 279 86Z" fill="url(#petal-base)" stroke="#d8b7fa" stroke-opacity=".38" stroke-width="2"/>
+    <path d="M500 576c108-67 189-93 279-76-81 83-177 116-279 86Z" fill="url(#petal-base)" stroke="#e6c9ff" stroke-opacity=".38" stroke-width="2"/>
+    <path d="M500 145c-19 123-18 260 0 402" stroke="#fff1ff" stroke-opacity=".34" stroke-width="3" stroke-linecap="round"/>
+    <path d="M227 220c62 133 145 242 248 336M773 220c-62 133-145 242-248 336" stroke="#fff0ff" stroke-opacity=".2" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LOTUSBOY — Kaos Pre-order</title>
+  <meta name="description" content="Pilih ukuran kaos pre-order LOTUSBOY bertema SH Terate dan hubungi admin untuk detail pesanan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <filter id="logo-knockout" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="lum"/>
+      <feComponentTransfer in="lum" result="alpha">
+        <feFuncA type="linear" slope="-4" intercept="3.4"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="alpha" operator="in"/>
+    </filter>
+    <filter id="area-cutout" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="lum"/>
+      <feComponentTransfer in="lum" result="alpha">
+        <feFuncA type="linear" slope="-32" intercept="31.36"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="alpha" operator="in"/>
+    </filter>
+  </svg>
+  <a class="skip-link" href="#main" data-i18n="skip">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" data-i18n-aria="brand_label" aria-label="LOTUSBOY, beranda">
+        <img class="brand__mark" src="assets/logo-psht.png" width="194" height="252" alt="" decoding="async"><span class="logo-plate brand__logo"><img src="assets/logo-lotusboy.jpeg" width="804" height="607" alt="" decoding="async"></span>
+      </a>
+      <nav class="site-nav" data-i18n-aria="nav_main_label" aria-label="Navigasi utama">
+        <a href="#katalog" data-i18n="nav_shirts">Kaos</a>
+        <a href="#sejarah" data-i18n="nav_history">Sejarah</a>
+        <a href="#cara-pesan" data-i18n="nav_steps">Cara pesan</a>
+        <a href="#kontak" data-i18n="nav_contact">Kontak</a>
+      </nav>
+      <div class="site-actions">
+        <button class="icon-button" id="share-page" type="button" data-i18n-aria="share_label" aria-label="Bagikan toko" data-i18n-title="share_label" title="Bagikan toko">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="m8.2 10.8 7.5-4.5m-7.5 8 7.5 4.5"></path></svg>
+        </button>
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch to English" title="Switch to English">EN</button>
+        <details class="site-menu">
+          <summary class="icon-button" data-i18n-aria="menu_open_label" aria-label="Buka menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+          </summary>
+          <nav class="site-menu__panel" data-i18n-aria="menu_label" aria-label="Menu">
+            <a href="#katalog" data-i18n="nav_shirts">Kaos</a>
+            <a href="#sejarah" data-i18n="nav_history">Sejarah</a>
+            <a href="#cara-pesan" data-i18n="nav_steps">Cara pesan</a>
+            <a href="#kontak" data-i18n="nav_contact">Kontak</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-head">
+      <div class="lotus" aria-hidden="true">
+        <div class="lotus__float">
+          <img class="lotus__image" src="assets/lotusboy-area.png" width="1229" height="1280" alt="" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <h1 class="hero__head visually-hidden" id="hero-head" data-i18n="hero_title">Dibawa setiap hari.</h1>
+          <p class="hero__lead" data-i18n="hero_lead">Kaos pre-order SH Terate. Pilih ukuran, lalu pesan langsung kepada admin.</p>
+          <a class="text-link hero__action" href="#katalog" data-i18n="hero_action">Pilih ukuran</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalogue" id="katalog" aria-labelledby="catalogue-head">
+      <div class="container">
+        <div class="section-opening">
+          <h2 class="section-head" id="catalogue-head" data-i18n="catalogue_title">Pilih kaosmu.</h2>
+          <p class="section-intro" data-i18n="catalogue_intro">Tentukan ukuran, lalu tanyakan detail pesanan kepada admin.</p>
+        </div>
+        <div class="offer">
+          <div class="offer__identity">
+            <p class="offer__caption">LOTUSBOY</p>
+            <h3 class="offer__name"><span class="fill" data-i18n="product_name">Kaos SH Terate</span></h3>
+            <p class="offer__price">
+              <span class="offer__price-label" data-i18n="price_label">Harga pre-order</span>
+              <span class="offer__price-set">
+                <span class="offer__price-was" data-i18n="product_price_original">Rp150.000</span>
+                <span class="offer__price-now" data-i18n="product_price">Rp130.000</span>
+                <span class="offer__price-badge" data-i18n="price_badge">Hemat Rp20.000</span>
+              </span>
+            </p>
+            <p class="offer__shipping" data-i18n="shipping_note">Gratis ongkir untuk pesanan di atas Rp300.000.</p>
+          </div>
+          <form class="offer__order" id="order-form">
+            <div class="order-fields">
+              <label class="field">
+                <span class="field__label" data-i18n="field_name">Nama</span>
+                <input class="field__input" id="order-name" name="buyer-name" type="text" autocomplete="name" maxlength="60" placeholder="Nama lengkap" data-i18n-placeholder="field_name_placeholder" required>
+              </label>
+              <label class="field">
+                <span class="field__label" data-i18n="field_location">Lokasi</span>
+                <input class="field__input" id="order-location" name="buyer-location" type="text" autocomplete="address-level2" maxlength="120" placeholder="Kota atau alamat pengiriman" data-i18n-placeholder="field_location_placeholder" required>
+              </label>
+            </div>
+            <fieldset class="sizes">
+              <legend class="sizes__legend" data-i18n="sizes_legend">Pilih ukuran kaos</legend>
+              <div class="sizes__list">
+                <label class="size"><input type="radio" name="size" value="S" checked><span>S</span></label>
+                <label class="size"><input type="radio" name="size" value="M"><span>M</span></label>
+                <label class="size"><input type="radio" name="size" value="L"><span>L</span></label>
+                <label class="size"><input type="radio" name="size" value="XL"><span>XL</span></label>
+                <label class="size"><input type="radio" name="size" value="XXL"><span>XXL</span></label>
+              </div>
+            </fieldset>
+            <button class="button" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.9 7L4 20l1.4-4A8 8 0 1 1 20 11.5Z"></path><path d="M9 8.3c.2-.4.5-.4.7-.4h.5c.2 0 .4.2.5.5l.6 1.4c.1.2 0 .4-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.8 1.2 1.5 2 1.9.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.3.6c.3.1.4.3.4.5 0 .4-.2 1-.6 1.3-.4.4-1 .6-1.6.5-1-.1-2.2-.7-3.4-1.7-1.4-1.2-2.2-2.7-2.4-3.7-.1-.6 0-1.1.4-1.6l.4-.5Z"></path></svg>
+              <span data-i18n="order_button">Pesan lewat WhatsApp</span>
+            </button>
+            <p class="offer__note" data-i18n="order_note">Tanyakan periode pre-order dan pengiriman langsung kepada admin.</p>
+          </form>
+        </div>
+
+        <div class="payment">
+          <div class="payment__heading">
+            <h3 class="payment__title" data-i18n="payment_title">Pembayaran.</h3>
+            <p class="payment__intro" data-i18n="payment_intro">Nomor rekening akan diinformasikan oleh admin.</p>
+          </div>
+          <ul class="payment__list">
+            <li class="payment__item">
+              <img class="payment__logo" src="assets/logo-bca.svg" width="120" height="40" alt="Logo BCA" loading="lazy">
+              <p class="payment__bank">BCA</p>
+              <p class="payment__pending" data-i18n="payment_pending">Nomor rekening menyusul</p>
+            </li>
+            <li class="payment__item">
+              <img class="payment__logo" src="assets/logo-dana.svg" width="120" height="40" alt="Logo DANA" loading="lazy">
+              <p class="payment__bank">DANA</p>
+              <p class="payment__pending" data-i18n="payment_pending">Nomor rekening menyusul</p>
+            </li>
+            <li class="payment__item">
+              <img class="payment__logo" src="assets/logo-seabank.svg" width="120" height="40" alt="Logo SeaBank" loading="lazy">
+              <p class="payment__bank">SeaBank</p>
+              <p class="payment__pending" data-i18n="payment_pending">Nomor rekening menyusul</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="history" id="sejarah" aria-labelledby="history-head">
+      <div class="container">
+        <div class="section-opening history__opening">
+          <h2 class="section-head" id="history-head" data-i18n="history_title">Jejak perjalanan PSHT.</h2>
+          <p class="section-intro" data-i18n="history_intro">Dari Madiun, tumbuh melalui latihan dan persaudaraan.</p>
+        </div>
+
+        <div class="history__timeline">
+          <article class="history__event">
+            <time class="history__date" datetime="1922" data-i18n="event1_date">1922</time>
+            <div class="history__copy">
+              <h3 data-i18n="event1_title">SH PSC dirintis</h3>
+              <p data-i18n="event1_text">Ki Hadjar Hardjo Oetomo merintis organisasi Setia Hati Pemuda Sport Club di Madiun.</p>
+            </div>
+          </article>
+          <article class="history__event">
+            <time class="history__date" datetime="1951-03-25" data-i18n="event2_date">25 Maret 1951</time>
+            <div class="history__copy">
+              <h3 data-i18n="event2_title">Nama Setia Hati Terate</h3>
+              <p data-i18n="event2_text">Dalam kongres pertama di Madiun, nama Persaudaraan Setia Hati Terate ditetapkan.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="history__people">
+          <div class="history__people-heading">
+            <h3 data-i18n="people_title">Tokoh yang turut membesarkan PSHT</h3>
+            <p data-i18n="people_text">Nama-nama ini tercantum dalam catatan sejarah PSHT.</p>
+          </div>
+          <ul class="history__names">
+            <li>RM Soetomo Mangkudjojo</li>
+            <li>Santoso Kartoatmodjo</li>
+            <li>Irsyad</li>
+            <li>RM Imam Koesoepangat</li>
+            <li>KRT Tarmadji Budi Harsono</li>
+          </ul>
+          <a class="history__source" href="https://psht.or.id/sejarah-singkat/" target="_blank" rel="noopener noreferrer" data-i18n="history_source">Baca sumber sejarah PSHT</a>
+        </div>
+
+        <div class="memories" aria-labelledby="memories-head">
+          <div class="memories__heading">
+            <h3 id="memories-head" data-i18n="memories_title">Foto kenangan</h3>
+            <p data-i18n="memories_text">Potret tokoh dan momen latihan dari arsip sejarah PSHT.</p>
+          </div>
+          <div class="memories__grid">
+            <figure class="memory memory--wide">
+              <img src="assets/psht-latihan-arsip.png" width="1600" height="1159" loading="lazy" decoding="async" alt="RM Imam Koesoepangat berlatih bersama muridnya dalam foto arsip." data-i18n-alt="photo1_alt">
+              <figcaption>
+                <span data-i18n="photo1_caption">RM Imam Koesoepangat berlatih bersama muridnya.</span>
+                <a href="https://psht.or.id/sejarah-singkat/" target="_blank" rel="noopener noreferrer" data-i18n="photo1_source">Sumber: Sejarah Singkat PSHT</a>
+              </figcaption>
+            </figure>
+            <figure class="memory memory--portrait">
+              <img src="assets/psht-santoso-kartoatmodjo.jpg" width="805" height="1024" loading="lazy" decoding="async" alt="Potret hitam putih Santoso Kartoatmodjo, Ketua Umum pertama PSHT." data-i18n-alt="photo2_alt">
+              <figcaption>
+                <span data-i18n="photo2_caption">Santoso Kartoatmodjo, Ketua Umum pertama PSHT.</span>
+                <a href="https://psht.or.id/in-memoriam-mengenang-116-tahun-hari-lahir-eyang-santoso-kartoatmodjo/" target="_blank" rel="noopener noreferrer" data-i18n="photo2_source">Sumber: In Memoriam PSHT</a>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps" id="cara-pesan" aria-labelledby="steps-head">
+      <div class="container">
+        <div class="steps__heading">
+          <h2 class="section-head" id="steps-head" data-i18n="steps_title">Dari ukuran ke pesanan.</h2>
+          <p class="section-intro" data-i18n="steps_intro">Semua detail dikonfirmasi langsung melalui WhatsApp admin.</p>
+        </div>
+        <ol class="steps__list">
+          <li class="step">
+            <h3 class="step__title" data-i18n="step1_title">Pilih ukuran</h3>
+            <p class="step__text" data-i18n="step1_text">Tentukan ukuran kaos di bagian pre-order.</p>
+          </li>
+          <li class="step">
+            <h3 class="step__title" data-i18n="step2_title">Kirim ke admin</h3>
+            <p class="step__text" data-i18n="step2_text">Pesan WhatsApp sudah memuat ukuran pilihanmu.</p>
+          </li>
+          <li class="step">
+            <h3 class="step__title" data-i18n="step3_title">Konfirmasi detail</h3>
+            <p class="step__text" data-i18n="step3_text">Pastikan harga, jadwal, dan pengiriman sebelum membayar.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="contact" id="kontak" aria-labelledby="contact-head">
+      <div class="container contact__inner">
+        <div class="contact__copy">
+          <h2 class="section-head" id="contact-head" data-i18n="contact_title">Ada yang ingin ditanyakan?</h2>
+          <p class="contact__text" data-i18n="contact_text">Hubungi admin Diaz untuk ukuran dan informasi pre-order.</p>
+        </div>
+        <div class="contact__admin">
+          <p class="contact__name">Diaz</p>
+          <a class="contact__number" data-admin-whatsapp href="https://wa.me/6288989620968">+62 889-8962-0968</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="ticker">
+    <p class="visually-hidden">Powered by LOTUSBOY, since 2026</p>
+    <div class="ticker__track" aria-hidden="true">
+      <div class="ticker__group">
+        <span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span>
+      </div>
+      <div class="ticker__group">
+        <span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span><span class="ticker__item">Powered by LOTUSBOY</span><span class="ticker__item">Since 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="powered">
+    <span class="logo-plate powered__logo"><img src="assets/logo-lotusboy.jpeg" width="804" height="607" alt="LOTUSBOY" loading="lazy" decoding="async"></span>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__mast">
+        <p class="site-footer__wordmark">LOTUSBOY</p>
+        <nav class="site-footer__links" data-i18n-aria="footer_links_label" aria-label="Tautan footer">
+          <a href="#katalog" data-i18n="nav_shirts">Kaos</a>
+          <a href="#sejarah" data-i18n="nav_history">Sejarah</a>
+          <a href="#cara-pesan" data-i18n="nav_steps">Cara pesan</a>
+          <a id="share-whatsapp" href="https://wa.me/" data-i18n="footer_share_wa">Bagikan ke WhatsApp</a>
+          <a id="share-facebook" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" data-i18n="footer_share_fb">Bagikan ke Facebook</a>
+          <button class="link-button" id="copy-link" type="button" data-i18n="footer_copy">Salin tautan</button>
+        </nav>
+      </div>
+      <p class="site-footer__legal">© <span id="current-year">2026</span> LOTUSBOY</p>
+    </div>
+  </footer>
+
+  <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+</body>
+</html>
