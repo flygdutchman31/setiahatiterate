@@ -26,7 +26,6 @@ const translations = {
     share_label: "Bagikan toko",
     lang_button: "EN",
     lang_label: "Switch to English",
-    hero_title: "High quality T-shirt",
     hero_lead: "Kaos pre-order SH Terate. Pilih ukuran, lalu pesan langsung kepada admin.",
     hero_action: "Pilih ukuran",
     hero_caption: "Kaos pre-order",
@@ -110,7 +109,6 @@ const translations = {
     share_label: "Share shop",
     lang_button: "ID",
     lang_label: "Ganti ke Bahasa Indonesia",
-    hero_title: "High quality T-shirt",
     hero_lead: "SH Terate pre-order shirt. Choose a size, then order straight from the admin.",
     hero_action: "Choose a size",
     hero_caption: "Pre-order shirt",
@@ -334,5 +332,27 @@ mobileMenu?.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && mobileMenu.open) {
     mobileMenu.open = false;
     mobileMenu.querySelector("summary").focus();
+  }
+});
+
+// One pulse per activation, including keyboard clicks and radio arrow keys.
+// CSS :active provides immediate feedback while the control is held.
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+function pulse(control) {
+  if (!control || !control.animate || reducedMotion.matches) return;
+  const effect = control.animate([
+    { scale: ".965", boxShadow: "0 0 0 1px #efbb7a" },
+    { scale: "1", boxShadow: "0 0 0 8px #efbb7a00" }
+  ], { duration: 330, easing: "cubic-bezier(.2,.65,.35,1)" });
+  effect.id = "lotus-press";
+}
+
+document.addEventListener("click", (event) => {
+  const control = event.target.closest("a, button, summary, .size");
+  if (control?.matches(".size")) {
+    // A label sends a second click to its radio; only animate that second event.
+    if (event.target.matches("input")) pulse(control.querySelector("span"));
+  } else {
+    pulse(control);
   }
 });
