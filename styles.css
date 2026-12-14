@@ -249,6 +249,23 @@ button, summary, .size { cursor: pointer; }
 .history__event, .step { border-top: 1px solid #bbb6ae; padding-top: 1.4rem; }
 .history__date, .step__title::before { display: block; margin-bottom: 1.15rem; color: var(--accent); font-weight: 750; font-size: 1.125rem; letter-spacing: -.02em; }
 .history__copy p, .history__people-heading p, .step__text { margin-top: .65rem; max-width: 50ch; color: var(--muted); }
+.history__founder {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  grid-template-rows: auto 1fr;
+  gap: 1.1rem var(--gap);
+  margin-top: clamp(2.5rem, 4.5vw, 4rem);
+  padding: clamp(1.25rem, 3vw, 2.75rem);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: white;
+}
+.history__founder .eyebrow { color: var(--accent); margin-bottom: .65rem; }
+.history__founder h3 { max-width: 13ch; font-size: clamp(1.85rem, 3.25vw, 3rem); }
+.founder__story { grid-area: 1 / 2 / 3 / 3; max-width: 65ch; }
+.founder__story p + p { margin-top: .75rem; }
+.founder__sources { display: grid; align-content: start; }
+.founder__sources .history__source { display: flex; align-items: center; gap: .25rem; min-height: 44px; }
 .history__people { margin-block: clamp(2.5rem, 4.5vw, 4rem); padding-block: 2rem; border-block: 1px solid #cac6be; }
 .history__people-heading h3 { max-width: 22ch; }
 .history__names { display: grid; align-content: start; gap: .6rem; }
@@ -326,6 +343,8 @@ button, summary, .size { cursor: pointer; }
   .offer__flower { top: -16%; }
 }
 @media (max-width: 799px) {
+  .history__founder { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .founder__story { grid-area: auto; }
   .offer { grid-template-columns: minmax(0, 1fr); }
   .offer__name { max-width: none; }
   .offer__flower { width: 52%; top: -27%; right: -12%; }
