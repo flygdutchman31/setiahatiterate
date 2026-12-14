@@ -82,6 +82,8 @@ const translations = {
     footer_links_label: "Tautan footer",
     footer_share_wa: "Bagikan ke WhatsApp",
     footer_share_fb: "Bagikan ke Facebook",
+    logo_pause: "Jeda animasi logo",
+    logo_resume: "Lanjutkan animasi logo",
     footer_copy: "Salin tautan",
     status_copied: "Tautan tersalin.",
     status_copy_failed: "Tautan belum bisa disalin.",
@@ -165,6 +167,8 @@ const translations = {
     footer_links_label: "Footer links",
     footer_share_wa: "Share on WhatsApp",
     footer_share_fb: "Share on Facebook",
+    logo_pause: "Pause logo animation",
+    logo_resume: "Resume logo animation",
     footer_copy: "Copy link",
     status_copied: "Link copied.",
     status_copy_failed: "The link could not be copied yet.",
@@ -356,3 +360,27 @@ document.addEventListener("click", (event) => {
     pulse(control);
   }
 });
+
+// Two identical runs: translating by one run gives a continuous loop.
+// Only the original caption is exposed to screen readers.
+const sponsor = document.querySelector(".powered");
+if (sponsor) {
+  const group = sponsor.querySelector(".powered__group");
+  const toggle = sponsor.querySelector(".powered__toggle");
+  for (let i = 1; i < 5; i++) {
+    const copy = group.firstElementChild.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    group.append(copy);
+  }
+  const repeat = group.cloneNode(true);
+  repeat.setAttribute("aria-hidden", "true");
+  group.after(repeat);
+  toggle.addEventListener("click", () => {
+    const paused = sponsor.classList.toggle("powered--paused");
+    const key = paused ? "logo_resume" : "logo_pause";
+    toggle.dataset.i18nAria = toggle.dataset.i18nTitle = key;
+    toggle.setAttribute("aria-label", t(key));
+    toggle.title = t(key);
+  });
+  sponsor.classList.add("powered--ready");
+}
