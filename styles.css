@@ -119,6 +119,7 @@ button, summary, .size { cursor: pointer; }
 .hero {
   position: relative;
   isolation: isolate;
+  overflow: clip;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--gap);
@@ -144,23 +145,54 @@ button, summary, .size { cursor: pointer; }
   background: linear-gradient(90deg, transparent, var(--brass), transparent);
 }
 .hero__inner { grid-area: 1 / 1; width: 100%; min-width: 0; }
-.lotus { grid-area: 1 / 2; min-width: 0; }
-.lotus__float { position: relative; isolation: isolate; width: min(88%, 510px); margin-inline: auto; }
-.lotus__image { width: 100%; }
-.lotus__seal {
+/* The original artwork floats above a recessed red field and a turned brass rim. */
+.lotus { grid-area: 1 / 2; min-width: 0; perspective: 960px; }
+.lotus__float {
+  position: relative;
+  width: min(88%, 510px);
+  margin-inline: auto;
+  transform-style: preserve-3d;
+  transform: rotateX(3deg) rotateY(-4deg);
+  pointer-events: none;
+}
+.lotus__image {
+  width: 100%;
+  transform: translateZ(60px) scale(.945);
+  filter: drop-shadow(0 .9rem .46rem #090301a6);
+}
+.lotus__seal, .lotus__float::before, .lotus__float::after {
   position: absolute;
   inset: 50% auto auto 50%;
   width: 107%;
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  z-index: -1;
   border-radius: 50%;
-  border: 1px solid #bd85558c;
-  outline: 1px solid #d8a15b47;
-  outline-offset: 7px;
+}
+.lotus__seal {
+  transform: translate3d(-50%, -50%, -26px) scale(1.027);
   background:
-    radial-gradient(circle closest-side, #281311 0, #481212 43%, #681718 79%, #951e22 89%, #cb875f70 89.2%, transparent 89.75%, transparent 95%, #c1874e70 95.1%, transparent 95.55%),
-    repeating-conic-gradient(from 0deg, #e3ad724f 0 .2deg, transparent .3deg 3deg);
+    radial-gradient(ellipse at 36% 24%, #e547333b, transparent 48%),
+    repeating-conic-gradient(from 1deg, #ee5b3616 0deg, transparent 2deg 9deg),
+    radial-gradient(circle closest-side, #331310 0%, #691517 65%, #771a1b 80%, #320e0f 90%, #100e0c 91%);
+  box-shadow: 0 10px 0 -2px #3f2617, 0 12px 0 -2px #87512c, 0 23px 32px #030100c9;
+}
+.lotus__float::before {
+  content: "";
+  transform: translate3d(-50%, -50%, 6px);
+  background:
+    radial-gradient(closest-side, transparent 89%, #ffe0a5 89.25%, #371913 89.8%, #220f0a 90.8%, #e6af6cac 91.1%, transparent 91.5%),
+    repeating-conic-gradient(#fac68f8c 0 .35deg, transparent .4deg 3deg),
+    conic-gradient(from 30deg, #4c2d1e, #aa7750 8%, #382011 19%, #774a25 33%, #261812 48%, #966740 58%, #3c2214 70%, #ae7b53 83%, #4c2d1e);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 89%, black 89.5%);
+  mask-image: radial-gradient(closest-side, transparent 89%, black 89.5%);
+  box-shadow: inset 0 0 0 1px #ddb178, inset 0 0 0 4px #27140f, inset 0 0 0 5px #dbac74, inset 0 0 0 9px #160d0a99;
+}
+/* A moving specular edge sits on the brass, never on the logo. */
+.lotus__float::after {
+  content: "";
+  transform: translate3d(-50%, -50%, 7px);
+  background: conic-gradient(from 25deg, transparent, #ffc77730 7%, #fff6cb99 9%, transparent 13%, transparent 41%, #ffe29770 47%, transparent 51% 68%, #ffe9b670 75%, transparent 82%);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 89%, black 90%);
+  mask-image: radial-gradient(closest-side, transparent 89%, black 90%);
 }
 .lotus__seal::before, .lotus__seal::after {
   content: "";
@@ -168,12 +200,22 @@ button, summary, .size { cursor: pointer; }
   top: 50%;
   width: 10px;
   aspect-ratio: 1;
-  background: var(--accent);
+  background: linear-gradient(135deg, #fff2c9, var(--brass));
   box-shadow: 0 0 0 3px #341717, 0 0 0 4px #b48256;
   transform: translateY(-50%) rotate(45deg);
 }
-.lotus__seal::before { left: -10px; }
-.lotus__seal::after { right: -10px; }
+.lotus__seal::before { left: -12px; }
+.lotus__seal::after { right: -12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .lotus__float::after {
+    transform: translate3d(-50%, -50%, 7px) rotate(var(--glint, 0deg));
+    transition: transform .45s ease-out;
+  }
+  .lotus__float {
+    transform: var(--pose, rotateX(3deg) rotateY(-4deg));
+    transition: transform .32s cubic-bezier(.2,.65,.35,1);
+  }
+}
 .eyebrow {
   display: flex;
   align-items: center;
@@ -221,6 +263,13 @@ button, summary, .size { cursor: pointer; }
 .text-link svg { width: 19px; }
 .hero__price { display: grid; font-size: .8125rem; color: var(--muted); }
 .hero__price strong { font-size: 1.25rem; letter-spacing: -.025em; color: var(--ink); }
+
+/* A shallow edge connects the buttons and panels to the raised artwork. */
+.text-link, .button { box-shadow: inset 0 1px #ffa28655, 0 3px #621014, 0 9px 18px #08010059; }
+.text-link:active, .button:active { box-shadow: inset 0 2px 4px #18070466; }
+.offer__identity, .offer__order, .history__founder, .contact__inner {
+  box-shadow: inset 0 1px #f7c48a12, 0 12px 24px -14px #000b;
+}
 
 /* Catalogue */
 .catalogue, .history, .steps { padding-block: var(--pad); }
