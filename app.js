@@ -12,6 +12,24 @@ const metaDescription = document.querySelector('meta[name="description"]');
 
 const translations = {
   id: {
+    sleeve: "Model lengan",
+    short: "Lengan pendek",
+    long: "Lengan panjang",
+    shade: "Warna",
+    black: "Hitam",
+    white: "Putih",
+    zoom: "Perbesar foto",
+    close: "Tutup",
+    previous: "Foto sebelumnya",
+    following: "Foto berikutnya",
+    pic_koleksi: "Koleksi lengan pendek",
+    pic_hitam: "Hitam · Depan dan belakang",
+    pic_putih: "Putih · Depan dan belakang",
+    pic_pendek: "Lengan pendek · Detail",
+    pic_depan: "Lengan pendek · Depan",
+    pic_belakang: "Lengan pendek · Belakang",
+    pic_panjang: "Lengan panjang · Depan",
+    pic_detail: "Lengan panjang · Depan dan belakang",
     title: "LOTUSBOY — Kaos Pre-order",
     meta_description: "Pilih ukuran kaos pre-order LOTUSBOY bertema SH Terate dan hubungi admin untuk detail pesanan.",
     skip: "Lewati ke konten",
@@ -30,12 +48,10 @@ const translations = {
     hero_action: "Pilih ukuran",
     hero_caption: "Kaos pre-order",
     catalogue_title: "Pilih kaosmu.",
-    catalogue_intro: "Tentukan ukuran, lalu tanyakan detail pesanan kepada admin.",
+    catalogue_intro: "Pilih model lengan, warna, dan ukuran kaosmu.",
     product_name: "Kaos SH Terate",
-    price_label: "Harga pre-order",
-    product_price: "Rp130.000",
-    product_price_original: "Rp150.000",
-    price_badge: "Hemat Rp20.000",
+    price_label: "Harga per varian",
+    product_price: "Tanya admin",
     shipping_note: "Gratis ongkir untuk pesanan di atas Rp300.000.",
     field_name: "Nama",
     field_name_placeholder: "Nama lengkap",
@@ -74,12 +90,12 @@ const translations = {
     photo2_source: "Sumber: In Memoriam PSHT",
     steps_title: "Dari ukuran ke pesanan.",
     steps_intro: "Semua detail dikonfirmasi langsung melalui WhatsApp admin.",
-    step1_title: "Pilih ukuran",
-    step1_text: "Tentukan ukuran kaos di bagian pre-order.",
+    step1_title: "Pilih kaos",
+    step1_text: "Pilih model lengan, warna, dan ukuran. Isi nama serta kota tujuan.",
     step2_title: "Kirim ke admin",
-    step2_text: "Pesan WhatsApp sudah memuat ukuran pilihanmu.",
+    step2_text: "Periksa pilihanmu di draf WhatsApp, lalu kirim ke admin.",
     step3_title: "Konfirmasi detail",
-    step3_text: "Pastikan harga, jadwal, dan pengiriman sebelum membayar.",
+    step3_text: "Konfirmasi harga varian, ongkir, dan jadwal kirim sebelum membayar.",
     contact_title: "Ada yang ingin ditanyakan?",
     contact_text: "Hubungi admin Diaz untuk ukuran dan informasi pre-order.",
     footer_links_label: "Tautan footer",
@@ -100,6 +116,24 @@ const translations = {
     payment_pending: "Nomor rekening menyusul",
   },
   en: {
+    sleeve: "Sleeve length",
+    short: "Short sleeves",
+    long: "Long sleeves",
+    shade: "Colour",
+    black: "Black",
+    white: "White",
+    zoom: "Enlarge photo",
+    close: "Close",
+    previous: "Previous photo",
+    following: "Next photo",
+    pic_koleksi: "Short sleeve collection",
+    pic_hitam: "Black · Front and back",
+    pic_putih: "White · Front and back",
+    pic_pendek: "Short sleeves · Details",
+    pic_depan: "Short sleeves · Front",
+    pic_belakang: "Short sleeves · Back",
+    pic_panjang: "Long sleeves · Front",
+    pic_detail: "Long sleeves · Front and back",
     title: "LOTUSBOY — Pre-order Shirts",
     meta_description: "Choose a size for the LOTUSBOY SH Terate pre-order shirt and contact the admin for order details.",
     skip: "Skip to content",
@@ -118,12 +152,10 @@ const translations = {
     hero_action: "Choose a size",
     hero_caption: "Pre-order shirt",
     catalogue_title: "Choose your shirt.",
-    catalogue_intro: "Pick a size, then ask the admin for the order details.",
+    catalogue_intro: "Choose your sleeve length, colour and size.",
     product_name: "SH Terate Shirt",
-    price_label: "Pre-order price",
-    product_price: "Rp130.000",
-    product_price_original: "Rp150.000",
-    price_badge: "Save Rp20.000",
+    price_label: "Variant price",
+    product_price: "Ask us",
     shipping_note: "Free shipping for orders above Rp300.000.",
     field_name: "Name",
     field_name_placeholder: "Full name",
@@ -162,10 +194,10 @@ const translations = {
     photo2_source: "Source: PSHT In Memoriam",
     steps_title: "From size to order.",
     steps_intro: "All details are confirmed directly through the admin's WhatsApp.",
-    step1_title: "Choose a size",
-    step1_text: "Pick your shirt size in the pre-order section.",
+    step1_title: "Choose a shirt",
+    step1_text: "Choose sleeves, colour and size. Enter your name and city.",
     step2_title: "Send to the admin",
-    step2_text: "The WhatsApp message already includes your chosen size.",
+    step2_text: "Review your selections in the WhatsApp draft and send it to the seller.",
     step3_title: "Confirm the details",
     step3_text: "Check the price, schedule and shipping before you pay.",
     contact_title: "Any questions?",
@@ -216,7 +248,7 @@ function orderMessage() {
     name: orderNameInput.value.trim(),
     location: orderLocationInput.value.trim(),
   });
-  const vars = { shop: SHOP_NAME, product: t("product_name"), buyer };
+  const vars = { shop: SHOP_NAME, product: [t("product_name"), t(orderForm.elements.sleeve.value), t(orderForm.elements.shade.value)].join(" · "), buyer };
 
   return selected
     ? t("msg_order", { ...vars, size: selected.value })
@@ -228,7 +260,45 @@ orderForm?.addEventListener("submit", (event) => {
   window.open(adminLink(orderMessage()), "_blank", "noopener");
 });
 
+const looks = [...document.querySelectorAll("[data-look]")];
+const preview = document.querySelector("#preview");
+const activeImage = document.querySelector("#current-look");
+let photoIndex = 0;
+function showLook(index) {
+  photoIndex = (index + looks.length) % looks.length;
+  const item = looks[photoIndex];
+  const caption = t("pic_" + item.dataset.look);
+  const image = preview.open ? preview.querySelector("img") : activeImage;
+  image.src = item.querySelector("img").src;
+  image.alt = caption;
+  if (preview.open) return;
+  document.querySelector(".lookbook__caption").textContent =
+    caption + " · " + (photoIndex + 1) + "/" + looks.length;
+  looks.forEach((button, i) => button.setAttribute("aria-pressed", i === photoIndex));
+}
+looks.forEach((button, i) => button.addEventListener("click", () => showLook(i)));
+orderForm.addEventListener("change", ({target}) => {
+  if (!["sleeve", "shade"].includes(target.name)) return;
+  const key = orderForm.elements.sleeve.value === "long" ? "panjang" :
+    orderForm.elements.shade.value === "black" ? "hitam" : "putih";
+  showLook(looks.findIndex(item => item.dataset.look === key));
+});
+document.querySelector(".lookbook__open").onclick = () => {
+  preview.showModal();
+  showLook(photoIndex);
+};
+const [previous, dismiss, following] = preview.querySelectorAll("button");
+previous.onclick = () => showLook(photoIndex - 1);
+following.onclick = () => showLook(photoIndex + 1);
+dismiss.onclick = () => preview.close();
+preview.onclose = () => showLook(photoIndex);
+preview.onkeydown = e => {
+  if (e.key === "ArrowLeft") previous.click();
+  if (e.key === "ArrowRight") following.click();
+};
+
 function applyLanguage() {
+  showLook(photoIndex);
   document.documentElement.lang = currentLang;
   document.title = t("title");
   metaDescription?.setAttribute("content", t("meta_description"));

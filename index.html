@@ -62,8 +62,8 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
             <p class="hero__price">
-              <span data-i18n="price_label">Harga pre-order</span>
-              <strong data-i18n="product_price">Rp130.000</strong>
+              <span data-i18n="price_label">Harga per varian</span>
+              <strong data-i18n="product_price">Tanya admin</strong>
             </p>
           </div>
         </div>
@@ -74,7 +74,7 @@
       <div class="container">
         <div class="section-opening">
           <h2 class="section-head" id="catalogue-head" data-i18n="catalogue_title">Pilih kaosmu.</h2>
-          <p class="section-intro" data-i18n="catalogue_intro">Tentukan ukuran, lalu tanyakan detail pesanan kepada admin.</p>
+          <p class="section-intro" data-i18n="catalogue_intro">Pilih model lengan, warna, dan ukuran kaosmu.</p>
         </div>
         <div class="offer">
           <div class="offer__identity">
@@ -94,12 +94,31 @@
             </svg>
             <p class="offer__caption eyebrow">LOTUSBOY</p>
             <h3 class="offer__name"><span class="fill" data-i18n="product_name">Kaos SH Terate</span></h3>
+            <div class="lookbook">
+              <button type="button" class="lookbook__open" data-i18n-aria="zoom" aria-label="Perbesar foto">
+                <img id="current-look" src="assets/kaos/koleksi.webp" alt="Koleksi LOTUSBOY" loading="lazy">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8m-4-4v8"/></svg>
+              </button>
+              <p class="lookbook__caption" aria-live="polite"></p>
+              <div class="looks">
+                <button type="button" data-look="koleksi" data-i18n-aria="pic_koleksi"><img loading="lazy" src="assets/kaos/koleksi.webp" alt=""></button>
+                <button type="button" data-look="hitam" data-i18n-aria="pic_hitam"><img loading="lazy" src="assets/kaos/hitam.webp" alt=""></button>
+                <button type="button" data-look="putih" data-i18n-aria="pic_putih"><img loading="lazy" src="assets/kaos/putih.webp" alt=""></button>
+                <button type="button" data-look="pendek" data-i18n-aria="pic_pendek"><img loading="lazy" src="assets/kaos/pendek.webp" alt=""></button>
+                <button type="button" data-look="depan" data-i18n-aria="pic_depan"><img loading="lazy" src="assets/kaos/depan.webp" alt=""></button>
+                <button type="button" data-look="belakang" data-i18n-aria="pic_belakang"><img loading="lazy" src="assets/kaos/belakang.webp" alt=""></button>
+                <button type="button" data-look="panjang" data-i18n-aria="pic_panjang"><img loading="lazy" src="assets/kaos/panjang.webp" alt=""></button>
+                <button type="button" data-look="detail" data-i18n-aria="pic_detail"><img loading="lazy" src="assets/kaos/detail.webp" alt=""></button>
+              </div>
+              <dialog id="preview" data-i18n-aria="zoom">
+                <img alt="">
+                <div><button type="button" data-i18n-aria="previous">←</button><button type="button" data-i18n="close">Tutup</button><button type="button" data-i18n-aria="following">→</button></div>
+              </dialog>
+            </div>
             <p class="offer__price">
-              <span class="offer__price-label" data-i18n="price_label">Harga pre-order</span>
+              <span class="offer__price-label" data-i18n="price_label">Harga per varian</span>
               <span class="offer__price-set">
-                <span class="offer__price-was" data-i18n="product_price_original">Rp150.000</span>
-                <span class="offer__price-now" data-i18n="product_price">Rp130.000</span>
-                <span class="offer__price-badge" data-i18n="price_badge">Hemat Rp20.000</span>
+                <span class="offer__price-now" data-i18n="product_price">Tanya admin</span>
               </span>
             </p>
             <p class="offer__shipping">
@@ -108,6 +127,20 @@
             </p>
           </div>
           <form class="offer__order" id="order-form">
+            <fieldset class="sizes">
+              <legend class="sizes__legend" data-i18n="sleeve">Model lengan</legend>
+              <div class="sizes__list variants">
+                <label class="size"><input type="radio" name="sleeve" value="short" checked><span data-i18n="short">Lengan pendek</span></label>
+                <label class="size"><input type="radio" name="sleeve" value="long"><span data-i18n="long">Lengan panjang</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="sizes">
+              <legend class="sizes__legend" data-i18n="shade">Warna</legend>
+              <div class="sizes__list variants">
+                <label class="size"><input type="radio" name="shade" value="black" checked><span data-i18n="black">Hitam</span></label>
+                <label class="size"><input type="radio" name="shade" value="white"><span data-i18n="white">Putih</span></label>
+              </div>
+            </fieldset>
             <div class="order-fields">
               <label class="field">
                 <span class="field__label" data-i18n="field_name">Nama</span>
@@ -262,16 +295,16 @@
         </div>
         <ol class="steps__list">
           <li class="step">
-            <h3 class="step__title" data-i18n="step1_title">Pilih ukuran</h3>
-            <p class="step__text" data-i18n="step1_text">Tentukan ukuran kaos di bagian pre-order.</p>
+            <h3 class="step__title" data-i18n="step1_title">Pilih kaos</h3>
+            <p class="step__text" data-i18n="step1_text">Pilih model lengan, warna, dan ukuran. Isi nama serta kota tujuan.</p>
           </li>
           <li class="step">
             <h3 class="step__title" data-i18n="step2_title">Kirim ke admin</h3>
-            <p class="step__text" data-i18n="step2_text">Pesan WhatsApp sudah memuat ukuran pilihanmu.</p>
+            <p class="step__text" data-i18n="step2_text">Periksa pilihanmu di draf WhatsApp, lalu kirim ke admin.</p>
           </li>
           <li class="step">
             <h3 class="step__title" data-i18n="step3_title">Konfirmasi detail</h3>
-            <p class="step__text" data-i18n="step3_text">Pastikan harga, jadwal, dan pengiriman sebelum membayar.</p>
+            <p class="step__text" data-i18n="step3_text">Konfirmasi harga varian, ongkir, dan jadwal kirim sebelum membayar.</p>
           </li>
         </ol>
       </div>

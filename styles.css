@@ -242,9 +242,7 @@ button, summary, .size { cursor: pointer; }
 .offer__name { max-width: 10ch; font: 800 clamp(2.6rem, 5vw, 4.5rem)/1.02 var(--display); letter-spacing: -.05em; }
 .offer__price-label { display: block; margin-bottom: .25rem; font-size: .875rem; color: var(--muted); }
 .offer__price-set { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .85rem; }
-.offer__price-was { color: #686870; text-decoration: line-through; }
 .offer__price-now { order: -1; color: var(--accent); font-size: clamp(1.7rem, 2.6vw, 2.5rem); font-weight: 750; letter-spacing: -.045em; }
-.offer__price-badge { padding: .3rem .6rem; border-radius: 2rem; background: #ffe3e6; color: #a10d23; font-size: .8rem; font-weight: 700; }
 .offer__shipping { display: flex; align-items: center; gap: .75rem; border-top: 1px solid #efcdd2; padding-top: 1.2rem; font-size: .915rem; }
 .offer__order { background: var(--paper); border: 1px solid var(--line); align-content: center; }
 .order-fields, .field { display: grid; gap: .5rem; min-width: 0; }
@@ -278,9 +276,11 @@ button, summary, .size { cursor: pointer; }
   font-weight: 200 800;
   font-display: swap;
 }
-.history {
+.history, .steps, .contact {
   --display: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
   font-family: var(--display);
+}
+.history {
   background: #fafafa;
   border-block: 1px solid var(--line);
   line-height: 1.7;
@@ -375,7 +375,7 @@ button, summary, .size { cursor: pointer; }
   .history a::after { transition: transform .22s ease; }
   .history a:is(:hover, :focus-visible)::after { transform: translate(2px, -2px); }
   @supports (animation-timeline: view()) {
-    .history :is(.history__event, .history__founder, .history__people, .memory) {
+    .history :is(.history__event, .history__founder, .history__people, .memory), .step, .contact__inner {
       animation: history-enter linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 100px;
@@ -562,8 +562,6 @@ button, summary, .size { cursor: pointer; }
   .offer__order, .order-fields { gap: 1rem; }
   .offer__name { max-width: none; font-size: clamp(2rem, 9vw, 3rem); }
   .offer__price-set { gap: .5rem; }
-  .offer__price-was { font-size: .875rem; }
-  .offer__price-badge { font-size: .75rem; padding-inline: .45rem; }
   .offer__shipping { padding-top: 1rem; font-size: .85rem; }
   .button { padding-inline: .75rem; }
   .button span { min-width: 0; }
@@ -607,4 +605,54 @@ button, summary, .size { cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
+}
+
+/* Product photography */
+.offer__identity { grid-template-rows: auto auto 1fr auto auto; gap: 1rem; }
+.offer__caption { min-height: 0; }
+.offer__name { font-size: clamp(1.7rem, 3vw, 2.6rem); max-width: none; }
+.offer__price-now { font-size: 1.35rem; letter-spacing: -.025em; }
+.lookbook { min-width: 0; align-self: center; }
+.lookbook__open { display: block; position: relative; width: 100%; background: #fff; border-radius: .75rem; overflow: hidden; cursor: zoom-in; }
+.lookbook__open img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; }
+.lookbook__open svg { width: 38px; padding: 9px; background: #fffe; border-radius: 50%; position: absolute; bottom: .6rem; right: .6rem; }
+.lookbook__caption { font-size: .84rem; font-weight: 650; margin: .7rem 0; }
+.looks { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: .35rem; }
+.looks button { overflow: hidden; border-radius: .4rem; }
+.looks img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+.looks [aria-pressed=true] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.looks button:focus-visible { outline-color: #151515; }
+.variants { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.variants span { font-size: clamp(.81rem, 1.1vw, .95rem); text-align: center; padding: .25rem; }
+#preview { background: white; color: var(--ink); padding: .6rem; border: none; border-radius: 1rem; max-width: 96vw; max-height: 96dvh; }
+#preview::backdrop { background: #101018d9; }
+#preview img { width: min(90vw,1200px); height: 74vh; height: 74dvh; object-fit: contain; }
+#preview div { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: .4rem; }
+#preview button { min-width: 46px; height: 46px; font-weight: 700; font-family: system-ui,sans-serif; }
+body:has(#preview[open]) { overflow: hidden; }
+@media(max-width: 460px), (min-width:800px) and (max-width:1000px) {
+  .looks { grid-template-columns: repeat(4, minmax(0,1fr)); gap: .5rem; }
+  .looks img { aspect-ratio: 1.4; }
+}
+/* Same typography as the PSHT archive */
+.steps .section-head, .contact .section-head, .step__title { letter-spacing: -.038em; line-height: 1.16; }
+.steps__list { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.step__title::before { font-size: clamp(1.45rem, 2.2vw, 1.85rem); font-variant-numeric: tabular-nums; }
+.step__text, .contact__text, .steps .section-intro { line-height: 1.7; color: var(--muted); text-wrap: pretty; max-width: 40ch; }
+.contact__name { letter-spacing: .025em; }
+.contact__number { font-variant-numeric: tabular-nums; letter-spacing: -.035em; white-space: nowrap; }
+@media(max-width:799px) {
+  .contact__admin { border-top: 1px solid #efcdd2; padding-top: 1rem; width: 100%; }
+  .contact__number { border: none; }
+  .step__title { font-size: 1.12rem; }
+}
+@media(max-width:639px) {
+  .step { padding-top: 1rem; }
+  .steps { padding-block: 2.6rem; }
+  .step__text { margin-top: .45rem; }
+  .hero__price strong { font-size: 1rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .contact__number { transition: color .22s, border-color .22s; }
+  #preview[open] { animation: hero-settle .2s ease-out; }
 }
