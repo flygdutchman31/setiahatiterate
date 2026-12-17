@@ -351,8 +351,8 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 function pulse(control) {
   if (!control || !control.animate || reducedMotion.matches) return;
   const effect = control.animate([
-    { scale: ".965", boxShadow: "0 0 0 1px #efbb7a" },
-    { scale: "1", boxShadow: "0 0 0 8px #efbb7a00" }
+    { scale: ".965", boxShadow: "0 0 0 1px #c5193133" },
+    { scale: "1", boxShadow: "0 0 0 8px #c5193100" }
   ], { duration: 330, easing: "cubic-bezier(.2,.65,.35,1)" });
   effect.id = "lotus-press";
 }
@@ -389,47 +389,4 @@ if (sponsor) {
     toggle.title = t(key);
   });
   sponsor.classList.add("powered--ready");
-}
-
-// Measure the stationary frame, not the rotating artwork. No scroll or sensor input.
-const stage = document.querySelector(".lotus");
-const emblem = stage?.querySelector(".lotus__float");
-if (emblem) {
-  let frame = 0;
-  let tap;
-  const resetPose = () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    tap?.cancel();
-    emblem.style.removeProperty("--pose");
-    emblem.style.removeProperty("--glint");
-  };
-  reducedMotion.addEventListener?.("change", resetPose);
-  stage.addEventListener("pointerleave", (event) => {
-    if (event.pointerType !== "touch") resetPose();
-  });
-  stage.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch" || reducedMotion.matches || frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      const { left, top, width, height } = stage.getBoundingClientRect();
-      const x = (event.clientX - left) / width - .5;
-      const y = (event.clientY - top) / height - .5;
-      emblem.style.setProperty("--glint", `${x * 70 - y * 22}deg`);
-      emblem.style.setProperty("--pose", `rotateX(${-18 * y}deg) rotateY(${24 * x}deg)`);
-    });
-  });
-  stage.addEventListener("pointerup", (event) => {
-    if (event.pointerType !== "touch" || reducedMotion.matches || !emblem.animate) return;
-    const { left, width } = stage.getBoundingClientRect();
-    const angle = event.clientX < left + width / 2 ? -14 : 14;
-    resetPose();
-    emblem.style.setProperty("--glint", `${angle * 3}deg`);
-    tap = emblem.animate([
-      { transform: "rotateX(3deg) rotateY(-4deg)" },
-      { transform: `rotateX(-7deg) rotateY(${angle}deg)`, offset: .38 },
-      { transform: "rotateX(3deg) rotateY(-4deg)" }
-    ], { duration: 880, easing: "ease-in-out" });
-    tap.onfinish = () => emblem.style.removeProperty("--glint");
-  });
 }
