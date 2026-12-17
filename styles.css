@@ -272,7 +272,26 @@ button, summary, .size { cursor: pointer; }
 .payment__pending { color: var(--muted); font-size: .875rem; }
 
 /* Heritage and archive */
-.history { background: #fafafa; border-block: 1px solid var(--line); }
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("assets/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+.history {
+  --display: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+  font-family: var(--display);
+  background: #fafafa;
+  border-block: 1px solid var(--line);
+  line-height: 1.7;
+}
+.history :is(h2, h3) { line-height: 1.16; letter-spacing: -.038em; }
+.history :is(p, figcaption) { text-wrap: pretty; }
+.history__opening .section-head { max-width: 19ch; }
+.history__timeline { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.history__event .history__date { font-size: clamp(1.45rem, 2.2vw, 1.85rem); }
+.history__event p { line-height: 1.68; }
+
 .history__timeline, .history__people, .memories__grid, .steps__list { display: grid; gap: var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .history__event, .step { position: relative; border-top: 1px solid #e1c5ca; padding-top: 1.4rem; }
 .history__event::before, .step::before { content: ""; position: absolute; top: -5px; left: 2px; width: 9px; height: 9px; background: var(--accent); transform: rotate(45deg); }
@@ -280,8 +299,9 @@ button, summary, .size { cursor: pointer; }
 .history__copy p, .history__people-heading p, .step__text { margin-top: .65rem; max-width: 50ch; color: var(--muted); }
 .history__founder {
   display: grid;
-  grid-template-columns: minmax(0, 264px) minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
+  grid-template-columns: min(37%, 264px) minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-content: center;
   grid-template-areas:
     "portrait heading"
     "portrait story"
@@ -297,8 +317,8 @@ button, summary, .size { cursor: pointer; }
 }
 .history__founder header { grid-area: heading; }
 .history__founder .eyebrow { color: var(--accent); margin-bottom: .65rem; }
-.history__founder h3 { max-width: 18ch; font: 700 clamp(2rem, 3.6vw, 3.25rem)/1 var(--display); }
-.founder__portrait { grid-area: portrait; width: min(100%, 264px); }
+.history__founder h3 { max-width: 24ch; font: 780 clamp(1.75rem, 3.25vw, 2.875rem)/1.16 var(--display); }
+.founder__portrait { grid-area: portrait; justify-self: center; width: min(100%, 264px); }
 .founder__portrait img {
   width: 100%;
   aspect-ratio: 360 / 520;
@@ -311,21 +331,61 @@ button, summary, .size { cursor: pointer; }
 .founder__portrait a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
 .founder__portrait a:hover { color: var(--ink); }
 .founder__portrait-note { display: block; }
-.founder__story { grid-area: story; max-width: 65ch; }
-.founder__story p + p { margin-top: .75rem; }
+.founder__story { grid-area: story; max-width: 66ch; line-height: 1.78; }
+.founder__story p + p { margin-top: .95rem; }
 .founder__sources { grid-area: sources; display: grid; align-content: start; }
 .history__people { margin-block: clamp(2.5rem, 4.5vw, 4rem); padding-block: 2rem; border-block: 1px solid var(--line); }
 .history__people-heading h3 { max-width: 22ch; }
-.history__names { display: grid; align-content: start; gap: .6rem; }
+.history__names { display: grid; align-content: start; gap: .8rem; }
 .history__names li { display: flex; align-items: baseline; gap: .8em; font-weight: 600; }
 .history__names li::before { content: ""; width: .4em; height: .4em; flex: none; transform: rotate(45deg); background: var(--accent); }
-.history__source, .memory figcaption a { display: flex; align-items: center; min-height: 44px; gap: .25rem; color: var(--accent); width: fit-content; text-decoration: underline; text-underline-offset: .22em; font-weight: 650; font-size: .875rem; }
-.history__source::after, .memory figcaption a::after { content: " ↗"; }
-.memories__grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
-.memory img { width: 100%; height: clamp(16rem, 33vw, 28rem); object-fit: cover; padding: .4rem; border: 1px solid var(--line); }
-.memory--portrait img { object-position: center 25%; }
-.memory figcaption { display: grid; gap: .5rem; padding-top: .9rem; color: var(--muted); font-size: .95rem; }
+.history__source, .memory figcaption a { display: flex; align-items: center; min-height: 44px; line-height: 1.5; gap: .5rem; color: var(--accent); width: fit-content; text-decoration: underline; text-underline-offset: .22em; font-weight: 650; font-size: .875rem; }
+.history__source::after, .memory figcaption a::after {
+  content: "";
+  flex: 0 0 .78em;
+  height: .78em;
+  background: currentColor;
+  clip-path: polygon(0 0,100% 0,100% 100%,86% 100%,86% 24%,10% 100%,0 90%,76% 14%,0 14%);
+}
+.memories__grid { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+.memory img { width: 100%; height: clamp(15rem, 38vw, 32rem); object-fit: cover; padding: .4rem; border: 1px solid var(--line); }
+.memory--portrait img { object-position: center 12%; }
+.memory figcaption { display: grid; grid-template-rows: 1fr auto; gap: .3rem; padding-top: .9rem; color: var(--muted); font-size: .95rem; }
 
+
+
+.memory { display: grid; grid-template-rows: auto 1fr; }
+.history img { border-radius: .7rem; background: white; }
+.history figcaption { line-height: 1.6; }
+@media (min-width: 640px) {
+  .history__people { grid-template-rows: auto 1fr; row-gap: .75rem; }
+  .history__names { grid-column: 2; grid-row: 1 / 3; }
+  .history__people > a { align-self: start; }
+}
+@media (max-width: 699px) {
+  .history__founder { padding: clamp(1rem, 5vw, 1.65rem); gap: 1.35rem; }
+  .history__founder header, .founder__portrait figcaption { text-align: center; }
+  .history__founder .eyebrow { justify-content: center; }
+  .history__founder h3 { max-width: 15ch; margin-inline: auto; }
+  .founder__portrait { width: min(92%, 248px); }
+  .history__people { padding-block: 1.65rem; }
+  .history__names { gap: .65rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .history a::after { transition: transform .22s ease; }
+  .history a:is(:hover, :focus-visible)::after { transform: translate(2px, -2px); }
+  @supports (animation-timeline: view()) {
+    .history :is(.history__event, .history__founder, .history__people, .memory) {
+      animation: history-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100px;
+    }
+  }
+}
+@keyframes history-enter {
+  from { opacity: .8; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 /* Ordering, contact, footer */
 .steps__list { grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: step; }
@@ -515,7 +575,7 @@ button, summary, .size { cursor: pointer; }
   .history__date, .step__title::before { margin-bottom: .65rem; }
   .history__timeline, .memories__grid, .steps__list { gap: 1.65rem; }
   .memory img { height: auto; }
-  .memory--portrait img { aspect-ratio: 1.1; }
+  .memory--portrait img { aspect-ratio: 1 / 1.12; object-position: center top; }
   .site-footer__links { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .8rem; }
   .contact__number { font-size: clamp(1.2rem, 6vw, 1.7rem); }
 }
